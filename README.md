@@ -20,6 +20,10 @@ This portfolio highlights my ability to:
 - Validate AI outputs to ensure accuracy and consistency
 
 ---
+# Case Study
+[🚀 #1: KOC Affiliate Performance Dashboard Using Perplexity and ChatGPT](https://www.linkedin.com/posts/hpatrinh_here-dataanalytics-affilatemarketing-activity-7393618514999377920-GVL4?utm_source=share&utm_medium=member_desktop&rcm=ACoAADykZOEBGlZdMaqe5e0ogOjrS7baPwQMeck)
+
+---
 
 ## 🚀 Project Categories
 
