@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOC.MASTER.001 - Master Mapping Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+        }
+        
+        .metadata {
+            background: white;
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .metadata-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .metadata-item strong {
+            color: #667eea;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: white;
+            margin: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .nav-tab:hover {
+            background: #f8f9fa;
+        }
+        
+        .nav-tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+        
+        .container {
+            margin: 1rem;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: #495057;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .search-box {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+        }
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .badge-primary {
+            background: #e7f1ff;
+            color: #0056b3;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .faq-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .faq-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .flowchart-container {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .glossary-term {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .glossary-term dt {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .version-item {
+            padding: 1rem;
+            border-left: 4px solid #667eea;
+            margin: 0.5rem 0;
+            background: #f8f9fa;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .metadata {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            table {
+                font-size: 0.875rem;
+            }
+            
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 DOC.MASTER.001 - Master Mapping Reference</h1>
+        <p>Tài liệu tham chiếu chính - Tra cứu nhanh Loại đơn/Kênh/Hệ thống/Kho/ĐVVC</p>
+    </div>
+    
+    <div class="metadata">
+        <div class="metadata-item">
+            <strong>MÃ TÀI LIỆU</strong>
+            <span>DOC.MASTER.001</span>
+        </div>
+        <div class="metadata-item">
+            <strong>PHIÊN BẢN</strong>
+            <span>v1.0</span>
+        </div>
+        <div class="metadata-item">
+            <strong>NGÀY PHÁT HÀNH</strong>
+            <span>01/12/2025</span>
+        </div>
+        <div class="metadata-item">
+            <strong>NGƯỜI SOẠN</strong>
+            <span>Trinh H. - Operation</span>
+        </div>
+        <div class="metadata-item">
+            <strong>NGƯỜI PHÊ DUYỆT</strong>
+            <span>Nguyễn Văn A - SOP Manager</span>
+        </div>
+    </div>
+    
+    <div class="nav-tabs">
+        <div class="nav-tab active" onclick="switchTab('loaidon')">📦 Loại đơn/Kênh</div>
+        <div class="nav-tab" onclick="switchTab('kho')">🏭 Kho & Hệ thống</div>
+        <div class="nav-tab" onclick="switchTab('dvvc')">🚚 ĐVVC & Shipping</div>
+        <div class="nav-tab" onclick="switchTab('flowchart')">📊 Decision Flowchart</div>
+        <div class="nav-tab" onclick="switchTab('faq')">❓ FAQ & Glossary</div>
+        <div class="nav-tab" onclick="switchTab('version')">📝 Version History</div>
+    </div>
+    
+    <div class="container">
+        <!-- Tab 1: Loại đơn/Kênh -->
+        <div id="loaidon" class="tab-content active">
+            <h2>📦 Phần A: Loại đơn/Kênh → Hệ thống → SOP</h2>
+            
+            <div class="search-box">
+                <input type="text" id="searchLoaidon" placeholder="🔍 Tìm kiếm loại đơn, kênh, SOP..." onkeyup="searchTable('searchLoaidon', 'tableLoaidon')">
+            </div>
+            
+            <table id="tableLoaidon">
+                <thead>
+                    <tr>
+                        <th>Loại đơn/Kênh</th>
+                        <th>Hệ thống chính</th>
+                        <th>Middleware</th>
+                        <th>ERP</th>
+                        <th>Kho xuất hàng</th>
+                        <th>ĐVVC</th>
+                        <th>SOP tương ứng</th>
+                        <th>Vai trò</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-primary">Website onlinestore.vn</span></td>
+                        <td>Website onlinestore</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>WAREHOUSE2 HCM/HN/WAREHOUSE1</td>
+                        <td>Lex</td>
+                        <td><strong>OPS.ORDER.002</strong></td>
+                        <td>Customer</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-primary">App onlinestore</span></td>
+                        <td>App onlinestore</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>WAREHOUSE2 HCM/HN/WAREHOUSE1</td>
+                        <td>Lex</td>
+                        <td><strong>OPS.ORDER.002</strong></td>
+                        <td>Customer</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Lazada</span></td>
+                        <td>Lazada Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Lazada Logistics</td>
+                        <td><strong>OPS.ORDER.003.LAZADA</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Tiktokshop Mall</span></td>
+                        <td>Tiktokshop Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE2 HCM</td>
+                        <td>Tiktokshop Logistics</td>
+                        <td><strong>OPS.ORDER.003.TIKTOKSHOP.MALL</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Tiktokshop Plus</span></td>
+                        <td>Tiktokshop Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Tiktokshop Logistics</td>
+                        <td><strong>OPS.ORDER.003.TIKTOKSHOP.PLUS</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Tiktokshop extra</span></td>
+                        <td>Tiktokshop Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Tiktokshop Logistics</td>
+                        <td><strong>OPS.ORDER.003.TIKTOKSHOP.extra</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Shopee onlinestore</span></td>
+                        <td>Shopee Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE2 HCM</td>
+                        <td>Shopee Logistics</td>
+                        <td><strong>OPS.ORDER.003.SHOPEE.onlinestore</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Shopee Plus</span></td>
+                        <td>Shopee Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Shopee Logistics</td>
+                        <td><strong>OPS.ORDER.003.SHOPEE.PLUS</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Shopee HotBrand</span></td>
+                        <td>Shopee Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE2 HCM/HN</td>
+                        <td>Shopee Logistics</td>
+                        <td><strong>OPS.ORDER.003.SHOPEE.HotBrand</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">Shopee HotBrand2</span></td>
+                        <td>Shopee Seller</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Shopee Logistics</td>
+                        <td><strong>OPS.ORDER.003.SHOPEE.HotBrand2</strong></td>
+                        <td>Ecom</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-success">OtherPlatform</span></td>
+                        <td>OtherPlatform Platform</td>
+                        <td>Haravan</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE2 HCM</td>
+                        <td>OtherPlatform Logistics</td>
+                        <td><strong>OPS.ORDER.006.OtherPlatform</strong></td>
+                        <td>Partner</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-info">banhang.onlinestore.vn</span></td>
+                        <td>Website banhang</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE2 HCM/HN</td>
+                        <td>Lex</td>
+                        <td><strong>OPS.ORDER.005</strong></td>
+                        <td>Partner</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">B2B2C Manual</span></td>
+                        <td>Manual/Lark</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>LINH HOẠT</td>
+                        <td>LINH HOẠT</td>
+                        <td><strong>OPS.ORDER.005.MANUAL</strong></td>
+                        <td>CS/S&OP</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-info">B2B/B2B2C Hợp đồng</span></td>
+                        <td>ERP onlinestore</td>
+                        <td>-</td>
+                        <td>ERP onlinestore2</td>
+                        <td>WAREHOUSE3 BD/HN, WAREHOUSE1</td>
+                        <td>iGAP/Lex</td>
+                        <td><strong>OPS.ORDER.007</strong></td>
+                        <td>Sales B2B</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-primary">Offline Store</span></td>
+                        <td>POS Offline Store</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Giao trực tiếp</td>
+                        <td><strong>OPS.ORDER.004.onlinestore2</strong></td>
+                        <td>Sales</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-primary">B2C Offline</span></td>
+                        <td>Manual/Lark</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>Kho WAREHOUSE1</td>
+                        <td>Lex/Giao trực tiếp</td>
+                        <td><strong>OPS.ORDER.004.OFFLINE</strong></td>
+                        <td>CS/S&OP</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">B2C Thủ công</span></td>
+                        <td>Manual/Lark</td>
+                        <td>-</td>
+                        <td>ERP onlinestore</td>
+                        <td>LINH HOẠT</td>
+                        <td>LINH HOẠT</td>
+                        <td><strong>OPS.ORDER.004.MANUAL</strong></td>
+                        <td>CS/S&OP</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-warning">COD/Ngoại lệ</span></td>
+                        <td>ERP onlinestore</td>
+                        <td>-</td>
+                        <td>-</td>
+                        <td>LINH HOẠT</td>
+                        <td>LINH HOẠT</td>
+                        <td><strong>OPS.ORDER.008</strong></td>
+                        <td>S&OP</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Tab 2: Kho & Hệ thống -->
+        <div id="kho" class="tab-content">
+            <h2>🏭 Phần B: Kho & Hệ thống quản lý</h2>
+            
+            <div class="search-box">
+                <input type="text" id="searchKho" placeholder="🔍 Tìm kiếm kho, hệ thống..." onkeyup="searchTable('searchKho', 'tableKho')">
+            </div>
+            
+            <h3>A. KHO VÀ HỆ THỐNG QUẢN LÝ</h3>
+            <table id="tableKho">
+                <thead>
+                    <tr>
+                        <th>Tên kho</th>
+                        <th>Loại kho</th>
+                        <th>Hệ thống WMS/ERP</th>
+                        <th>Đơn vị quản lý</th>
+                        <th>Phân loại</th>
+                        <th>SOP Outbound</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE1 Q2</strong></td>
+                        <td>Kho công ty (thủ công)</td>
+                        <td>ERP onlinestore + Lark</td>
+                        <td>onlinestore</td>
+                        <td>Đa loại</td>
+                        <td>WH.OUTBOUND.001.WAREHOUSE1</td>
+                        <td>Kho chính, đa năng</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE2 HCM</strong></td>
+                        <td>Kho 3PL (tự động)</td>
+                        <td>WMS WAREHOUSE2</td>
+                        <td>WAREHOUSE2 (3PL)</td>
+                        <td>Đa loại</td>
+                        <td>WH.OUTBOUND.002.WAREHOUSE2.HCM</td>
+                        <td>Tự động picking/packing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE2 HN</strong></td>
+                        <td>Kho 3PL (tự động)</td>
+                        <td>WMS WAREHOUSE2</td>
+                        <td>WAREHOUSE2 (3PL)</td>
+                        <td>Đa loại</td>
+                        <td>WH.OUTBOUND.002.WAREHOUSE2.HN</td>
+                        <td>Tự động picking/packing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE3 BD</strong></td>
+                        <td>Kho 3PL (thủ công)</td>
+                        <td>WMS WAREHOUSE3</td>
+                        <td>WAREHOUSE3 (Partner)</td>
+                        <td>B2B/B2B2C</td>
+                        <td>WH.OUTBOUND.003.WAREHOUSE3.BD</td>
+                        <td>Thủ công, chuyên B2B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE3 HN</strong></td>
+                        <td>Kho 3PL (thủ công)</td>
+                        <td>WMS WAREHOUSE3</td>
+                        <td>WAREHOUSE3 (Partner)</td>
+                        <td>B2B/B2B2C</td>
+                        <td>WH.OUTBOUND.003.WAREHOUSE3.HN</td>
+                        <td>Thủ công, chuyên B2B</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kho WAREHOUSE4</strong></td>
+                        <td>Kho 3PL (quần áo)</td>
+                        <td>WMS WAREHOUSE4</td>
+                        <td>Partner</td>
+                        <td>Quần áo (Category đặc thù)</td>
+                        <td>WH.OUTBOUND.004.WAREHOUSE4</td>
+                        <td>Chuyên riêng category quần áo</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>B. MAPPING KHO THEO LOẠI ĐƠN</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loại đơn</th>
+                        <th>Kho xuất hàng chính</th>
+                        <th>Kho dự phòng</th>
+                        <th>Quy tắc chọn kho</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Web/App B2C</td>
+                        <td>WAREHOUSE2 HCM/HN hoặc WAREHOUSE1</td>
+                        <td>-</td>
+                        <td>Khách chọn kho gần nhất</td>
+                    </tr>
+                    <tr>
+                        <td>Lazada</td>
+                        <td>WAREHOUSE1</td>
+                        <td>-</td>
+                        <td>Cố định</td>
+                    </tr>
+                    <tr>
+                        <td>Tiktokshop Mall</td>
+                        <td>WAREHOUSE2 HCM</td>
+                        <td>-</td>
+                        <td>Cố định</td>
+                    </tr>
+                    <tr>
+                        <td>Shopee HotBrand</td>
+                        <td>WAREHOUSE2 HCM/HN</td>
+                        <td>-</td>
+                        <td>Theo khu vực khách</td>
+                    </tr>
+                    <tr>
+                        <td>B2B2C Manual</td>
+                        <td>LINH HOẠT (WAREHOUSE3/WAREHOUSE1/WAREHOUSE2)</td>
+                        <td>-</td>
+                        <td>S&OP quyết định</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Thủ công</td>
+                        <td>LINH HOẠT (WAREHOUSE1/WAREHOUSE2 HCM/WAREHOUSE2 HN)</td>
+                        <td>-</td>
+                        <td>S&OP quyết định</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Tab 3: ĐVVC & Shipping -->
+        <div id="dvvc" class="tab-content">
+            <h2>🚚 Phần C: ĐVVC & Shipping Portal</h2>
+            
+            <div class="search-box">
+                <input type="text" id="searchDvvc" placeholder="🔍 Tìm kiếm ĐVVC, shipping portal..." onkeyup="searchTable('searchDvvc', 'tableDvvc')">
+            </div>
+            
+            <h3>A. ĐVVC THEO LOẠI ĐƠN</h3>
+            <table id="tableDvvc">
+                <thead>
+                    <tr>
+                        <th>Loại đơn</th>
+                        <th>ĐVVC chính</th>
+                        <th>ĐVVC dự phòng</th>
+                        <th>Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B2C Web/App</td>
+                        <td>Lex</td>
+                        <td>-</td>
+                        <td>ĐVVC chính cho onlinestore</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Lazada</td>
+                        <td>Lazada Logistics</td>
+                        <td>-</td>
+                        <td>Do sàn cung cấp</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Tiktokshop</td>
+                        <td>Tiktokshop Logistics</td>
+                        <td>-</td>
+                        <td>Do sàn cung cấp</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Shopee</td>
+                        <td>Shopee Logistics (SPX)</td>
+                        <td>-</td>
+                        <td>Do sàn cung cấp</td>
+                    </tr>
+                    <tr>
+                        <td>B2C OtherPlatform</td>
+                        <td>OtherPlatform Logistics</td>
+                        <td>-</td>
+                        <td>Do OtherPlatform platform cung cấp</td>
+                    </tr>
+                    <tr>
+                        <td>B2B2C banhang</td>
+                        <td>Lex</td>
+                        <td>-</td>
+                        <td>Cố định cho banhang.onlinestore.vn</td>
+                    </tr>
+                    <tr>
+                        <td>B2B2C Manual</td>
+                        <td>LINH HOẠT (Netpost/Ahamove/Grab/Lex)</td>
+                        <td>-</td>
+                        <td>S&OP quyết định theo quy mô đơn</td>
+                    </tr>
+                    <tr>
+                        <td>B2B</td>
+                        <td>iGAP/Lex</td>
+                        <td>-</td>
+                        <td>Tùy khách hàng</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Offline Store</td>
+                        <td>Giao trực tiếp (không cần ĐVVC)</td>
+                        <td>-</td>
+                        <td>Không sử dụng ĐVVC bên ngoài</td>
+                    </tr>
+                    <tr>
+                        <td>B2C Offline</td>
+                        <td>LINH HOẠT (Lex hoặc giao trực tiếp)</td>
+                        <td>-</td>
+                        <td>Tùy khoảng cách/quy mô</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>B. SHIPPING PORTAL MAPPING</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ĐVVC</th>
+                        <th>Shipping Portal</th>
+                        <th>API tích hợp ERP</th>
+                        <th>Kênh áp dụng chính</th>
+                        <th>SOP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lex</td>
+                        <td>Lex Portal</td>
+                        <td>Có</td>
+                        <td>Web/App, banhang, Offline, B2C</td>
+                        <td>SHIP.001.LEX</td>
+                    </tr>
+                    <tr>
+                        <td>Shopee Logistics</td>
+                        <td>Shopee Seller Center</td>
+                        <td>Qua Haravan</td>
+                        <td>Shopee</td>
+                        <td>SHIP.002.SHOPEE</td>
+                    </tr>
+                    <tr>
+                        <td>Lazada Logistics</td>
+                        <td>Lazada Seller Center</td>
+                        <td>Qua Haravan</td>
+                        <td>Lazada</td>
+                        <td>SHIP.003.LAZADA</td>
+                    </tr>
+                    <tr>
+                        <td>Tiktokshop Logistics</td>
+                        <td>Tiktokshop Seller Center</td>
+                        <td>Qua Haravan</td>
+                        <td>Tiktokshop</td>
+                        <td>SHIP.004.TIKTOKSHOP</td>
+                    </tr>
+                    <tr>
+                        <td>OtherPlatform Logistics</td>
+                        <td>OtherPlatform Platform</td>
+                        <td>Qua Haravan</td>
+                        <td>OtherPlatform</td>
+                        <td>SHIP.005.OtherPlatform</td>
+                    </tr>
+                    <tr>
+                        <td>Netpost</td>
+                        <td>Netpost Portal</td>
+                        <td>Có</td>
+                        <td>B2B2C manual</td>
+                        <td>SHIP.006.NETPOST</td>
+                    </tr>
+                    <tr>
+                        <td>Ahamove</td>
+                        <td>Ahamove Portal</td>
+                        <td>Có</td>
+                        <td>B2B2C manual</td>
+                        <td>SHIP.007.AHAMOVE</td>
+                    </tr>
+                    <tr>
+                        <td>Grab</td>
+                        <td>Grab Merchant</td>
+                        <td>Có</td>
+                        <td>B2B2C manual</td>
+                        <td>SHIP.008.GRAB</td>
+                    </tr>
+                    <tr>
+                        <td>iGAP</td>
+                        <td>iGAP Portal</td>
+                        <td>Có</td>
+                        <td>B2B, B2B2C</td>
+                        <td>SHIP.009.IGAP</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Tab 4: Decision Flowchart -->
+        <div id="flowchart" class="tab-content">
+            <h2>📊 Phần D: Quick Decision Flowchart</h2>
+            
+            <h3>Hướng dẫn sử dụng Flowchart</h3>
+            <p>Các sơ đồ dưới đây giúp bạn quyết định nhanh: Chọn kho nào? Chọn ĐVVC nào? Luồng tổng thể như thế nào?</p>
+            
+            <div class="flowchart-container">
+                <h4>📦 Flowchart 1: Chọn Kho (Warehouse Selection Logic)</h4>
+                <p><strong>Cách dùng:</strong> Xác định loại đơn → Theo flowchart → Tìm kho phù hợp</p>
+                <p><em>Xem chi tiết trong file mapping hoặc tại Tab "Kho & Hệ thống"</em></p>
+            </div>
+            
+            <div class="flowchart-container">
+                <h4>🚚 Flowchart 2: Chọn ĐVVC (Shipping Selection Logic)</h4>
+                <p><strong>Cách dùng:</strong> Xác định loại đơn → Theo flowchart → Tìm ĐVVC phù hợp</p>
+                <p><em>Xem chi tiết trong file mapping hoặc tại Tab "ĐVVC & Shipping"</em></p>
+            </div>
+            
+            <div class="flowchart-container">
+                <h4>🔄 Flowchart 3: Luồng Tổng Hợp (Order → Warehouse → Shipping)</h4>
+                <p><strong>Cách dùng:</strong> Xem toàn bộ luồng từ đơn hàng → kho → ĐVVC → giao hàng</p>
+                <p><em>Xem chi tiết Mermaid code trong file mapping chính thức</em></p>
+            </div>
+        </div>
+        
+        <!-- Tab 5: FAQ & Glossary -->
+        <div id="faq" class="tab-content">
+            <h2>❓ Phần E: FAQ & Glossary</h2>
+            
+            <h3>FAQ - Câu hỏi thường gặp</h3>
+            
+            <div class="faq-item">
+                <strong>Q1: Nếu kho WAREHOUSE2 HCM hết hàng, có thể chuyển sang WAREHOUSE2 HN không?</strong>
+                <p>A1: Có, nhưng cần S&OP phê duyệt và ghi chú lý do vào hệ thống ERP.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Q2: Đơn Shopee onlinestore có thể xuất từ kho WAREHOUSE1 không?</strong>
+                <p>A2: Không, quy định cố định phải từ Kho WAREHOUSE2 HCM trừ trường hợp đặc biệt được Operation Manager phê duyệt.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Q3: Khi nào dùng "Giao trực tiếp" thay vì ĐVVC?</strong>
+                <p>A3: Khi khoảng cách < 5km, hoặc đơn Offline Store, hoặc B2C Offline theo quyết định S&OP.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Q4: Đơn B2B2C Manual là gì?</strong>
+                <p>A4: Là đơn B2B2C không qua hệ thống banhang, nhân viên nhập thủ công. Kho và ĐVVC linh hoạt do S&OP quyết định.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Q5: Sự khác biệt giữa kho WAREHOUSE2 và kho WAREHOUSE3?</strong>
+                <p>A5: WAREHOUSE2 là kho 3PL tự động (picking/packing tự động), WAREHOUSE3 là kho 3PL thủ công chuyên cho B2B/B2B2C.</p>
+            </div>
+            
+            <div class="faq-item">
+                <strong>Q6: Làm sao biết đơn nào thuộc "COD/Ngoại lệ"?</strong>
+                <p>A6: Đơn COD > 5 triệu, địa chỉ đặc biệt (vùng sâu/hải đảo), yêu cầu giao gấp, hoặc lỗi hệ thống.</p>
+            </div>
+            
+            <h3>Glossary - Từ điển thuật ngữ</h3>
+            
+            <div class="glossary-term">
+                <dt>B2C (Business to Consumer)</dt>
+                <dd>Bán lẻ cho người tiêu dùng cá nhân</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>B2B (Business to Business)</dt>
+                <dd>Bán buôn/sỉ cho doanh nghiệp</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>B2B2C (Business to Business to Consumer)</dt>
+                <dd>Bán qua đối tác/reseller để đến tay khách hàng cuối</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>ĐVVC (Đơn vị vận chuyển)</dt>
+                <dd>Công ty/dịch vụ giao hàng như Lex, Grab, Netpost, Ahamove...</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>3PL (Third-Party Logistics)</dt>
+                <dd>Kho/vận chuyển đối tác (WAREHOUSE2, WAREHOUSE3, WAREHOUSE4)</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>WMS (Warehouse Management System)</dt>
+                <dd>Hệ thống quản lý kho</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>OMS (Order Management System)</dt>
+                <dd>Hệ thống quản lý đơn hàng (Haravan)</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>PXK (Phiếu Xuất Kho)</dt>
+                <dd>Phiếu xuất hàng từ kho</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>SO (Sales Order)</dt>
+                <dd>Đơn hàng bán</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>SKU (Stock Keeping Unit)</dt>
+                <dd>Mã sản phẩm</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>COD (Cash On Delivery)</dt>
+                <dd>Thu tiền khi giao hàng</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>Kho cố định</dt>
+                <dd>Kho được quy định sẵn cho từng kênh (không thay đổi trừ đặc biệt)</dd>
+            </div>
+            
+            <div class="glossary-term">
+                <dt>Linh hoạt</dt>
+                <dd>S&OP quyết định dựa trên tình huống thực tế (quy mô, khoảng cách, khẩn cấp, chi phí)</dd>
+            </div>
+        </div>
+        
+        <!-- Tab 6: Version History -->
+        <div id="version" class="tab-content">
+            <h2>📝 Phần F: Version History & Update Log</h2>
+            
+            <h3>Lịch sử phiên bản</h3>
+            
+            <div class="version-item">
+                <strong>Version v1.0</strong> - 01/12/2025 - Trinh H.<br>
+                <em>Nội dung:</em> Phiên bản đầu tiên - Tạo Master Mapping Reference đầy đủ cho tất cả loại đơn/kênh/kho/ĐVVC
+            </div>
+            
+            <div class="version-item" style="border-left-color: #ccc; background: white;">
+                <strong>Version v1.1</strong> - [TBD] - [Tên]<br>
+                <em>Nội dung:</em> [Chờ cập nhật]
+            </div>
+            
+            <h3>Quy trình Review & Update</h3>
+            <ol>
+                <li><strong>Tần suất review:</strong> Mỗi quý (3 tháng/lần)</li>
+                <li><strong>Người chịu trách nhiệm:</strong> Operation Manager</li>
+                <li><strong>Khi nào cần update:</strong>
+                    <ul>
+                        <li>Có kênh/shop mới</li>
+                        <li>Có kho/ĐVVC mới</li>
+                        <li>Thay đổi quy tắc logic</li>
+                        <li>Phát hiện lỗi/thiếu sót</li>
+                    </ul>
+                </li>
+                <li><strong>Quy trình update:</strong>
+                    <ul>
+                        <li>Bước 1: Đề xuất thay đổi (gửi Operation Manager)</li>
+                        <li>Bước 2: Review & phê duyệt (Operation Manager)</li>
+                        <li>Bước 3: Cập nhật document, tăng version</li>
+                        <li>Bước 4: Thông báo toàn bộ team qua Lark</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active from nav
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(nav => nav.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Highlight nav
+            event.target.classList.add('active');
+        }
+        
+        // Search functionality
+        function searchTable(searchId, tableId) {
+            const input = document.getElementById(searchId);
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById(tableId);
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const cells = row.getElementsByTagName('td');
+                let found = false;
+                
+                for (let j = 0; j < cells.length; j++) {
+                    const cell = cells[j];
+                    if (cell.textContent.toLowerCase().indexOf(filter) > -1) {
+                        found = true;
+                        break;
+                    }
+                }
+                
+                row.style.display = found ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
